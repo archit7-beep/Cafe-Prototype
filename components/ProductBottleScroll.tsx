@@ -39,23 +39,26 @@ export default function ProductBottleScroll({ folderPath, numFrames }: Props) {
 
     // 1. Preload Images
     useEffect(() => {
+        let isCancelled = false;
         const loadImages = async () => {
-            const loadedImages: HTMLImageElement[] = [];
+            const promises = [];
             for (let i = 1; i <= numFrames; i++) {
-                const img = new Image();
-                // Assuming pattern: frame-001.jpg
-                const filename = `frame-${i.toString().padStart(3, '0')}.jpg`;
-                img.src = `${folderPath}/${filename}`;
-                await new Promise((resolve) => {
-                    img.onload = resolve;
-                    img.onerror = resolve; // Continue even if error
-                });
-                loadedImages.push(img);
+                promises.push(new Promise<HTMLImageElement>((resolve) => {
+                    const img = new Image();
+                    const filename = `frame-${i.toString().padStart(3, '0')}.jpg`;
+                    img.src = `${folderPath}/${filename}`;
+                    img.onload = () => resolve(img);
+                    img.onerror = () => resolve(img);
+                }));
             }
-            setImages(loadedImages);
-            setLoaded(true);
+            const loadedImages = await Promise.all(promises);
+            if (!isCancelled) {
+                setImages(loadedImages);
+                setLoaded(true);
+            }
         };
         loadImages();
+        return () => { isCancelled = true; };
     }, [folderPath, numFrames]);
 
     // 2. Render Canvas
