@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Gold & Accent ─────────────────────────── */
+  --color-gold-400: #D4AF37;
+  --color-gold-500: #C5A028;
+  --color-gold-600: #A88B1E;
+  --color-gold-bright: #F2CA50;
+  --color-copper-400: #B87333;
+
+  /* ── Cream (text & light accents) ──────────── */
+  --color-cream-100: #FAF7F2;
+  --color-cream-200: #F5F0EB;
+  --color-cream-300: #E8E0D8;
+
+  /* ── Surface Hierarchy (Stitch: tonal layering) */
+  --color-warm-900: #0C0A09;
+  --color-warm-800: #1C1917;
+  --color-warm-700: #292524;
+  --color-surface: #151312;
+  --color-surface-low: #1D1B1A;
+  --color-surface-mid: #221F1E;
+  --color-surface-high: #2C2928;
+  --color-surface-highest: #373433;
+
+  /* ── Semantic (Stitch) ─────────────────────── */
+  --color-on-surface: #E8E1DF;
+  --color-on-surface-variant: #D0C5AF;
+  --color-outline-variant: #4D4635;
+
+  /* ── Fonts ─────────────────────────────────── */
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui;
+  --font-serif: var(--font-playfair), ui-serif, Georgia;
+}
+
+:root {
+  --background: #151312;
+  --foreground: #E8E1DF;
+  --font-outfit: 'Outfit', sans-serif;
+  --font-playfair: 'Playfair Display', serif;
+}
+
+/* ── Base ────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-outfit);
+  overflow-x: hidden;
+}
+
+/* Film grain overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* ── Scrollbar ───────────────────────────────── */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.25);
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.5);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 175, 55, 0.25) transparent;
+}
+
+/* ── Selection ───────────────────────────────── */
+::selection {
+  background: var(--color-gold-400);
+  color: #151312;
+}
+
+/* ── Utilities ───────────────────────────────── */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Gold gradient text (linear) */
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #D4AF37 0%, #F5E6A3 50%, #D4AF37 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Gold gradient (radial — brushed metal luster, Stitch) */
+  .gradient-gold-radial {
+    background: radial-gradient(ellipse at 30% 50%, #F2CA50, #D4AF37 70%);
+  }
+
+  /* Glow effects */
+  .glow-gold {
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.12), 0 0 60px rgba(212, 175, 55, 0.04);
+  }
+  .glow-gold-strong {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.25), 0 0 40px rgba(212, 175, 55, 0.08);
+  }
+
+  /* Ambient occlusion shadow (Stitch: soft darkness glow) */
+  .ambient-shadow {
+    box-shadow: 0 40px 80px -10px rgba(0, 0, 0, 0.5);
+  }
+  .ambient-shadow-gold {
+    box-shadow: 0 30px 60px -10px rgba(0, 0, 0, 0.5), 0 0 40px rgba(212, 175, 55, 0.06);
+  }
+
+  /* Ghost border (Stitch: accessibility fallback, 30% opacity) */
+  .ghost-border {
+    border: 1px solid rgba(77, 70, 53, 0.3);
+  }
+
+  /* Luxury tracking (Stitch: +0.1em to +0.15em for labels) */
+  .tracking-luxury {
+    letter-spacing: 0.12em;
+  }
+
+  /* Dotted leader line for menus */
+  .dotted-leader {
+    flex: 1;
+    border-bottom: 1px dotted rgba(208, 197, 175, 0.12);
+    margin: 0 12px;
+    height: 1em;
+  }
+
+  /* Shimmer animation for CTAs */
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+    animation: shimmer 3s infinite;
+  }
+
+  /* Decorative diamond ornament */
+  .diamond-ornament {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    justify-content: center;
+  }
+  .diamond-ornament::before,
+  .diamond-ornament::after {
+    content: '';
+    flex: 1;
+    max-width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212,175,55,0.3), transparent);
+  }
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 200%; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.15); }
+  50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.3), 0 0 60px rgba(212, 175, 55, 0.08); }
+}
